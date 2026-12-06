@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick Light -- a point-and-click adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Emberwick Light</h1>
+    <p>A point-and-click adventure &mdash; relight the lighthouse before dawn.</p>
+  </header>
+  <div id="hud">
+    <span>Scene: <b id="hudScene">&mdash;</b></span>
+    <span>Clicks: <b id="hudClicks">0</b></span>
+    <span>Star charts: <b id="hudStars">0 / 3</b></span>
+    <span>Goal: light the lamp</span>
+  </div>
+  <div id="stage"><div id="toast">Click things in the scene. Pick items up, then use them where they belong.</div></div>
+  <div id="panels">
+    <div class="panel"><h2>Keeper's Log</h2><ul id="log"></ul></div>
+    <div class="panel"><h2>Tasks</h2><ul id="objectives"></ul></div>
+  </div>
+  <div id="inventory" aria-label="Inventory"></div>
+  <div id="controls">
+    <button id="hintBtn" type="button">Hint (H) &mdash; costs 100 points</button>
+    <button id="restartBtn" type="button">Restart (R)</button>
+  </div>
+  <p style="text-align:center;color:#9aa7b8;font-size:13px;margin-top:12px">
+    Click a scene object to examine it or take it. Click an inventory item to hold it, then click the scene to use it.
+    Esc puts an item away. Your progress is saved in this browser only. No network, no accounts, nothing leaves your computer.
+  </p>
+</div>
+<div id="overlay">
+  <div class="card">
+    <h2 id="overlayTitle">Emberwick Light</h2>
+    <p id="overlayText">You are Wren, apprentice keeper of Emberwick Lighthouse. A storm has put the great lamp out, and the supply boat reaches the rocks at dawn. Search the cottage, the cliff path and the boathouse, climb to the lamp room, and light the lamp &mdash; lens, oil, wind, then fire.</p>
+    <p id="winStats"></p>
+    <button id="startBtn" type="button">Begin the night</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

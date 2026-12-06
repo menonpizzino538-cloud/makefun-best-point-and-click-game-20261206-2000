@@ -1,0 +1,43 @@
+/* Emberwick Light -- all art is CSS + inline SVG. No external files. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f16;color:#e8e4d2;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+#app{max-width:1060px;margin:0 auto;padding:14px 16px 30px}
+header{text-align:center;padding:8px 0 12px}
+header h1{font-size:34px;letter-spacing:4px;color:#ffd76a;text-transform:uppercase}
+header p{color:#9aa7b8;font-style:italic;margin-top:4px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#hud span{background:#18202e;border:1px solid #33415a;border-radius:20px;padding:5px 14px;font-size:14px}
+#hud b{color:#ffd76a}
+#stage{position:relative;width:100%;aspect-ratio:1000/560;border:3px solid #8a6d2f;border-radius:10px;overflow:hidden;background:#16222e;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+#sceneName{position:absolute;top:12px;left:14px;background:rgba(10,14,24,.75);border:1px solid #8a6d2f;border-radius:6px;padding:6px 12px;font-size:17px;letter-spacing:1px;z-index:5}
+.hotspot{position:absolute;transform:translate(-50%,-50%);background:rgba(255,215,106,.14);border:2px solid rgba(255,215,106,.75);color:#ffe9a8;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;z-index:4;transition:transform .12s,background .12s}
+.hotspot:hover,.hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.2);background:rgba(255,215,106,.4);outline:2px solid #fff}
+.hotspot.done{border-color:#7fc97f;background:rgba(127,201,127,.25)}
+.hotspot.travel{border-radius:8px;width:auto;height:auto;padding:7px 12px;font-size:14px;font-family:inherit;background:rgba(10,14,24,.8)}
+.hotspot .tip{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);white-space:nowrap;background:#0a0e18;border:1px solid #8a6d2f;border-radius:5px;padding:3px 9px;font-size:13px;display:none}
+.hotspot:hover .tip,.hotspot:focus-visible .tip{display:block}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{background:#141b28;border:1px solid #33415a;border-radius:10px;padding:12px 14px;min-height:120px}
+.panel h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#ffd76a;margin-bottom:8px}
+#log{list-style:none;max-height:150px;overflow-y:auto;font-size:14px;line-height:1.5}
+#log li{margin-bottom:5px;color:#c9d2de}
+#log li:first-child{color:#ffe9a8}
+#objectives{list-style:none;font-size:14px;line-height:1.7}
+#objectives li.done{color:#7fc97f;text-decoration:line-through}
+#inventory{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.inv{background:#1c2636;border:2px solid #33415a;border-radius:8px;color:#e8e4d2;padding:9px 13px;font-family:inherit;font-size:14px;cursor:pointer}
+.inv:hover{border-color:#ffd76a}
+.inv.selected{border-color:#ffd76a;background:#3a2f10;box-shadow:0 0 0 2px #ffd76a}
+#controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#controls button{background:#8a6d2f;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:15px;cursor:pointer}
+#controls button:hover{background:#a5853a}
+#overlay{position:fixed;inset:0;background:rgba(5,8,14,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+#overlay.hidden{display:none}
+#overlay .card{background:#141b28;border:2px solid #8a6d2f;border-radius:14px;max-width:560px;padding:30px 34px;text-align:center}
+#overlay h2{color:#ffd76a;font-size:30px;letter-spacing:2px;margin-bottom:12px}
+#overlay p{line-height:1.65;margin-bottom:12px;color:#c9d2de}
+#overlay button{background:#8a6d2f;color:#fff;border:none;border-radius:8px;padding:12px 26px;font-family:inherit;font-size:17px;cursor:pointer;margin-top:6px}
+#overlay button:hover{background:#a5853a}
+#toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,14,24,.9);border:1px solid #8a6d2f;border-radius:8px;padding:9px 16px;max-width:88%;font-size:15px;text-align:center;z-index:6}
+@media (max-width:640px){#panels{grid-template-columns:1fr}header h1{font-size:25px}}
